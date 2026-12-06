@@ -1,130 +1,290 @@
 <!DOCTYPE html>
 <html lang="fr">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Ma Maison</title>
-        <link rel="stylesheet" href="css/style.css">
-    </head>
-    <body>
-        <header>
-            <a class="brand" href="#accueil">Villa BC90</a>
-            <nav aria-label="Navigation principale">
-                <a href="#accueil">Accueil</a>
-                <a href="#etages">Les étages</a>
-                <a href="#facade">Façade</a>
-                <a href="#contact">Contact</a>
-            </nav>
-            <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
-                Thème sombre
-            </button>
-        </header>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villa Prestige — Site vitrine</title>
+<meta name="description" content="Villa Prestige : une maison, quatre façons de vivre. Découvrez chaque niveau et la localisation.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf9f4">
 
-        <main>
-            <section class="hero" id="accueil">
-                <div class="hero-content">
-                    <h1>Bienvenue à Villa BC90</h1>
-                    <p>Découvrez les espaces et les équipements de la maison, étage par étage.</p>
-                    <a class="button" href="#etages">Découvrir les étages</a>
-                </div>
-            </section>
+<!-- Applique le thème avant l'affichage pour éviter le flash blanc -->
+<script>
+(function () {
+  var theme = null;
+  try { theme = localStorage.getItem('theme'); } catch (e) {}
+  if (theme !== 'light' && theme !== 'dark') {
+    theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
 
-            <section class="features" id="etages">
-                <div class="section-heading">
-                    <h2>Les espaces, étage par étage</h2>
-                    <p>Découvrez la maison en vidéo, du rez-de-chaussée au troisième étage.</p>
-                </div>
-                <div class="feature">
-                    <video controls preload="metadata" playsinline poster="fichiers/RDC/IMG-20261125-WA0021.jpg" aria-label="Vidéo du rez-de-chaussée">
-                        <source src="fichiers/RDC/VID-20261125-WA0049.mp4" type="video/mp4">
-                        Votre navigateur ne prend pas en charge la lecture vidéo.
-                    </video>
-                    <div class="feature-content">
-                        <h3>Rez-de-chaussée</h3>
-                        <p>Parcourez les espaces du rez-de-chaussée en vidéo.</p>
-                        <p>Ce niveau est actuellement réservé donc indisponible.</p>
-                    </div>
-                </div>
-                <div class="feature">
-                    <video controls preload="metadata" playsinline poster="fichiers/deco&amp;piece/IMG-20261125-WA0023.jpg" aria-label="Vidéo du premier étage">
-                        <source src="fichiers/1er%20etage/VID-20261125-WA0051.mp4" type="video/mp4">
-                        Votre navigateur ne prend pas en charge la lecture vidéo.
-                    </video>
-                    <div class="feature-content">
-                        <h3>1er étage</h3>
-                        <ul>
-                            <li>Deux chambres, dont une chambre parentale, et un salon</li>
-                            <li>Chambre parentale avec salle de bain et toilettes privatives</li>
-                            <li>Cuisine, toilettes visiteurs et deux balcons</li>
-                        </ul>
-                        <div class="studio">
-                            <h4>Studio indépendant</h4>
-                            <p>Un salon, une chambre, un coin cuisine et des toilettes.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="feature">
-                    <video controls preload="metadata" playsinline poster="fichiers/deco&amp;piece/IMG-20261125-WA0015.jpg" aria-label="Vidéo du deuxième étage">
-                        <source src="fichiers/2e%20etage/VID-20261125-WA0048.mp4" type="video/mp4">
-                        Votre navigateur ne prend pas en charge la lecture vidéo.
-                    </video>
-                    <div class="feature-content">
-                        <h3>2e étage</h3>
-                        <ul>
-                            <li>Trois chambres, dont une chambre parentale, et un salon</li>
-                            <li>Chambre parentale avec toilettes privatives</li>
-                            <li>Cuisine, toilettes visiteurs et balcon</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="feature">
-                    <video controls preload="metadata" playsinline poster="fichiers/deco&amp;piece/IMG-20261125-WA0044.jpg" aria-label="Vidéo du troisième étage">
-                        <source src="fichiers/3e%20etage/VID-20261125-WA0050.mp4" type="video/mp4">
-                        Votre navigateur ne prend pas en charge la lecture vidéo.
-                    </video>
-                    <div class="feature-content">
-                        <h3>3e étage</h3>
-                        <ul>
-                            <li>Deux chambres, dont une chambre parentale, et un salon</li>
-                            <li>Chambre parentale avec toilettes privatives</li>
-                            <li>Cuisine, toilettes visiteurs et espace famille</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
-            <section class="facade" id="facade">
-                <div class="section-heading">
-                    <h2>La façade</h2>
-                    <p>Découvrez l’architecture et les balcons de Villa BC90.</p>
-                </div>
-                <div class="facade-gallery">
-                    <img src="fichiers/fa%C3%A7ade/IMG-20261125-WA0038.jpg" alt="Façade de Villa BC90 éclairée le soir" loading="lazy" decoding="async">
-                    <img src="fichiers/fa%C3%A7ade/IMG-20261125-WA0039.jpg" alt="Vue extérieure des balcons de la villa" loading="lazy" decoding="async">
-                    <img src="fichiers/fa%C3%A7ade/IMG-20261125-WA0043.jpg" alt="Vue de la façade et des étages" loading="lazy" decoding="async">
-                    <img src="fichiers/fa%C3%A7ade/IMG-20261125-WA0045.jpg" alt="Balcon de la villa vu de l’extérieur" loading="lazy" decoding="async">
-                    <img src="fichiers/fa%C3%A7ade/IMG-20261125-WA0046.jpg" alt="Entrée et façade de Villa BC90" loading="lazy" decoding="async">
-                </div>
-            </section>
-        </main>
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="#accueil" class="logo"><span class="logo__mark">V</span><span class="logo__text">Villa Prestige</span></a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="#villa">La villa</a>
+      <a href="#niveaux">Les niveaux</a>
+      <a href="#situation">Situation</a>
+      <a href="#contact" class="btn btn--dark btn--sm">Demander une visite</a>
+    </nav>
+    <div class="header__tools">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Passer en thème sombre" aria-pressed="false">
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
 
-        <footer id="contact">
-            <p><strong>Villa BC90</strong> &copy; 2026</p>
-            <p>Adresse du bien : Cité Akys Bambilor, Villa BC90</p>
-            <div class="agency-contact">
-                <h2>Agence de gestion</h2>
-                <p><strong>Société Immobilière &amp; Services (SIS SUARL)</strong></p>
-                <address>Parcelles Assainies, Unité 8, N° 570,<br>Rond-Point Case-Bi</address>
-                <p>
-                    <strong>Téléphones :</strong>
-                    <a href="tel:+221338554603">33 855 46 03</a> ·
-                    <a href="tel:+221775434247">77 543 42 47</a> ·
-                    <a href="tel:+221777095388">77 709 53 88</a> ·
-                    <a href="tel:+221775359484">77 535 94 84</a>
-                </p>
-                <p>NINEA : 006250758 2 R2 | RCCM : SN DKR 2017 B 4082</p>
-            </div>
-        </footer>
-        <script src="js/script.js"></script>
-    </body>
+<main>
+  <!-- HERO -->
+  <section class="hero" id="accueil">
+    <video class="hero__video" autoplay muted loop playsinline aria-hidden="true">
+      <source src="fichiers/fa%C3%A7ade/GIF_facade.mp4" type="video/mp4">
+    </video>
+    <div class="container">
+      <div class="hero__card">
+        <p class="eyebrow">Villa Prestige</p>
+        <h1>Le luxe<br>à chaque étage.</h1>
+        <p>Une villa pensée pour vivre, recevoir et profiter, du rez-de-chaussée au dernier niveau.</p>
+        <a href="#niveaux" class="btn btn--dark">Découvrir la villa</a>
+      </div>
+    </div>
+    <p class="hero__foot container">Dakar · Sénégal</p>
+  </section>
+
+  <!-- PRÉSENTATION -->
+  <section class="section" id="villa">
+    <div class="container">
+      <p class="eyebrow">La villa</p>
+      <h2>Une maison, quatre façons de vivre.</h2>
+      <p class="lead">Quatre niveaux, quatre ambiances, une seule adresse.</p>
+      <div class="intro">
+        <div class="ph ph--tall">
+          <video class="intro__video" autoplay muted loop playsinline controls aria-label="Vidéo de la façade de la villa">
+            <source src="fichiers/fa%C3%A7ade/GIF_facade.mp4" type="video/mp4">
+            Votre navigateur ne prend pas en charge la lecture vidéo.
+          </video>
+        </div>
+        <div class="intro__text">
+          <p class="eyebrow">Notre promesse</p>
+          <h3>Confort, intimité et convivialité.</h3>
+          <p>Parce que le luxe réside dans les détails et que chaque moment mérite d'être vécu dans la joie et la simplicité.</p>
+          <p>Ici, chaque étage a son caractère, sans jamais perdre le fil de la maison. En bas, la vie qui se partage : les repas qui s'étirent, les conversations qui débordent sur la terrasse. Plus haut, le calme des chambres et des coins à soi. Tout en haut, le ciel, et un toit-terrasse pour finir la journée comme on l'aime.</p>
+          <p>On y reçoit sans se sentir à l'étroit, et on s'y retrouve sans se marcher dessus. C'est une villa faite pour que chacun y trouve sa place, qu'on y vive toute l'année ou qu'on y vienne pour de beaux moments.</p>
+          <p>Vous pouvez profiter d'une cité calme, accessible et sécurisée, des commerces et sites touristiques à proximité.</p>
+          <div class="intro__note"><small>À retenir</small><strong>Villa, lieu à profiter</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHIFFRES -->
+  <section class="stats" aria-label="Chiffres clés">
+    <div class="container stats__grid">
+      <div><strong>4</strong><span>Niveaux</span></div>
+      <div><strong>1</strong><span>Adresse</span></div>
+      <div><strong>2+</strong><span>Espaces de réception</span></div>
+      <div><strong>∞</strong><span>Souvenirs</span></div>
+    </div>
+  </section>
+
+  <!-- NIVEAUX (cartes) -->
+  <section class="section" id="niveaux">
+    <div class="container">
+      <p class="eyebrow">Les niveaux</p>
+      <h2>Découvrez chaque niveau.</h2>
+      <p class="lead">Cliquez sur un niveau pour accéder directement à sa présentation.</p>
+      <div class="cards">
+        <a href="#rdc" class="card"><div class="ph ph--card"><img src="fichiers/RDC/IMG-20261206-WA0016.jpg" alt="Vue du rez-de-chaussée" loading="lazy" decoding="async"></div><small>Niveau 0</small><h3>L'espace familial</h3><p>Séjour · Cuisine · Terrasse</p><span class="link">Voir le niveau</span></a>
+        <a href="#n1" class="card"><div class="ph ph--card"><img src="fichiers/1er%20etage/IMG-20261202-WA0145.jpg" alt="Vue du premier niveau" loading="lazy" decoding="async"></div><small>Niveau 1</small><h3>Le niveau à son studio</h3><p>Chambres · Salon · Balcon</p><span class="link">Voir le niveau</span></a>
+        <a href="#n2" class="card"><div class="ph ph--card"><img src="fichiers/2e%20etage/IMG-20261206-WA0036.jpg" alt="Vue du deuxième niveau" loading="lazy" decoding="async"></div><small>Niveau 2</small><h3>L'escalier familial</h3><p>Chambres · Bureau · Terrasse</p><span class="link">Voir le niveau</span></a>
+        <a href="#n3" class="card"><div class="ph ph--card"><img src="fichiers/3e%20etage/IMG-20261206-WA0045.jpg" alt="Vue du troisième niveau" loading="lazy" decoding="async"></div><small>Niveau 3</small><h3>Le dernier niveau</h3><p>Suite · Toit-terrasse</p><span class="link">Voir le niveau</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DÉTAIL DE CHAQUE NIVEAU -->
+  <section class="level" id="rdc">
+    <div class="container level__grid">
+      <div class="level__text">
+        <small>Niveau 0</small>
+        <h2>Rez-de-chaussée</h2>
+        <p>C'est le cœur de la maison. Le grand séjour s'ouvre sur la terrasse couverte, la cuisine équipée n'est jamais loin de la salle à manger, et tout invite à laisser les portes ouvertes. On y prend le café le matin, on y reçoit les amis le soir, et les toilettes invités évitent à tout le monde de monter à l'étage.</p>
+        <h4>Au programme</h4>
+        <ul class="ticks"><li>Grand séjour</li><li>Cuisine équipée</li><li>Salle à manger</li><li>Toilettes invités</li><li>Terrasse couverte</li></ul>
+      </div>
+      <div class="level__media">
+        <div class="ph ph--wide carousel" data-carousel="rdc" aria-label="Photos du rez-de-chaussée">
+          <div class="carousel__track"></div>
+          <button type="button" class="carousel__button carousel__button--previous" aria-label="Photo précédente">‹</button>
+          <button type="button" class="carousel__button carousel__button--next" aria-label="Photo suivante">›</button>
+          <span class="carousel__count" aria-live="polite"></span>
+        </div>
+        <div class="video-bar"><span>Plongez dans la vidéo</span><button type="button" class="video-btn" data-video="fichiers/RDC/rdc.mp4" data-poster="fichiers/RDC/IMG-20261206-WA0021.jpg" aria-controls="video-rdc" aria-expanded="false">Voir la vidéo</button></div>
+        <div class="feature" id="video-rdc" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="level level--alt" id="n1">
+    <div class="container level__grid">
+      <div class="level__text">
+        <small>Niveau 1</small>
+        <h2>Premier niveau</h2>
+        <p>On monte, et le rythme ralentit. Ce niveau se vit comme un petit appartement dans la maison : une chambre parentale avec son dressing et sa salle de bain, un salon privé pour lire ou regarder un film en paix, et un balcon pour prendre l'air avant que la maison ne se réveille.</p>
+        <h4>Au programme</h4>
+        <ul class="ticks"><li>Chambre parentale</li><li>Dressing</li><li>Salle de bain</li><li>Salon privé</li><li>Balcon</li></ul>
+      </div>
+      <div class="level__media">
+        <div class="ph ph--wide carousel" data-carousel="niveau-1" aria-label="Photos du premier niveau">
+          <div class="carousel__track"></div>
+          <button type="button" class="carousel__button carousel__button--previous" aria-label="Photo précédente">‹</button>
+          <button type="button" class="carousel__button carousel__button--next" aria-label="Photo suivante">›</button>
+          <span class="carousel__count" aria-live="polite"></span>
+        </div>
+        <div class="video-bar"><span>Plongez dans la vidéo</span><button type="button" class="video-btn" data-video="fichiers/1er%20etage/1_etage.mp4" data-poster="fichiers/1er%20etage/IMG-20261202-WA0145.jpg" aria-controls="video-niveau-1" aria-expanded="false">Voir la vidéo</button></div>
+        <div class="feature" id="video-niveau-1" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="level" id="n2">
+    <div class="container level__grid">
+      <div class="level__text">
+        <small>Niveau 2</small>
+        <h2>Deuxième niveau</h2>
+        <p>Le niveau où la maison se partage. Chaque chambre a sa salle d'eau, un bureau permet de travailler sans quitter la maison, et la terrasse offre un coin de respiration à l'écart des pièces de vie. Idéal pour la famille, pour les proches de passage ou pour les invités qui restent quelques jours.</p>
+        <h4>Au programme</h4>
+        <ul class="ticks"><li>Chambres</li><li>Salles d'eau</li><li>Bureau</li><li>Terrasse</li></ul>
+      </div>
+      <div class="level__media">
+        <div class="ph ph--wide carousel" data-carousel="niveau-2" aria-label="Photos du deuxième niveau">
+          <div class="carousel__track"></div>
+          <button type="button" class="carousel__button carousel__button--previous" aria-label="Photo précédente">‹</button>
+          <button type="button" class="carousel__button carousel__button--next" aria-label="Photo suivante">›</button>
+          <span class="carousel__count" aria-live="polite"></span>
+        </div>
+        <div class="video-bar"><span>Plongez dans la vidéo</span><button type="button" class="video-btn" data-video="fichiers/2e%20etage/2_etage.mp4" data-poster="fichiers/2e%20etage/IMG-20261206-WA0036.jpg" aria-controls="video-niveau-2" aria-expanded="false">Voir la vidéo</button></div>
+        <div class="feature" id="video-niveau-2" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="level level--alt" id="n3">
+    <div class="container level__grid">
+      <div class="level__text">
+        <small>Niveau 3</small>
+        <h2>Troisième niveau</h2>
+        <p>Tout en haut, la villa se découvre côté ciel. Une suite au calme, un espace détente et un toit-terrasse à la vue dégagée : l'endroit rêvé pour regarder le soleil descendre, seul ou à plusieurs.</p>
+        <h4>Au programme</h4>
+        <ul class="ticks"><li>Suite</li><li>Toit-terrasse</li><li>Espace détente</li><li>Vue dégagée</li></ul>
+      </div>
+      <div class="level__media">
+        <div class="ph ph--wide carousel" data-carousel="niveau-3" aria-label="Photos du troisième niveau">
+          <div class="carousel__track"></div>
+          <button type="button" class="carousel__button carousel__button--previous" aria-label="Photo précédente">‹</button>
+          <button type="button" class="carousel__button carousel__button--next" aria-label="Photo suivante">›</button>
+          <span class="carousel__count" aria-live="polite"></span>
+        </div>
+        <div class="video-bar"><span>Plongez dans la vidéo</span><button type="button" class="video-btn" data-video="fichiers/3e%20etage/3_etage.mp4" data-poster="fichiers/3e%20etage/IMG-20261206-WA0045.jpg" aria-controls="video-niveau-3" aria-expanded="false">Voir la vidéo</button></div>
+        <div class="feature" id="video-niveau-3" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SITUATION -->
+  <section class="section" id="situation">
+    <div class="container">
+      <p class="eyebrow">Situation &amp; accessibilité</p>
+      <h2>Une adresse à découvrir.</h2>
+      <p class="lead">Retrouvez la villa à Bambilor, à l'adresse Villa BC90 City Akys, Dakar, Sénégal.</p>
+      <div class="location">
+        <div class="map" id="map">
+          <iframe
+            src="https://maps.google.com/maps?q=Villa%20BC90%20City%20Akys%2C%20Bambilor%2C%20Dakar%2C%20S%C3%A9n%C3%A9gal&amp;output=embed"
+            title="Localisation de Villa BC90 City Akys à Bambilor, Dakar"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <aside class="distances">
+          <small>Adresse de la villa</small>
+          <address class="location__address">Villa BC90 City Akys<br>Bambilor, Dakar, Sénégal</address>
+          <a class="location__directions" href="https://www.google.com/maps/search/?api=1&amp;query=Villa%20BC90%20City%20Akys%2C%20Bambilor%2C%20Dakar%2C%20S%C3%A9n%C3%A9gal" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a>
+          <small>Les distances</small>
+          <div><span>Dakar</span><strong>39,5 km environ · 1h</strong></div>
+          <div><span>AIBD</span><strong>37,3 km environ · 1h</strong></div>
+          <div><span>Saly Portudal</span><strong>55 km environ · 1h20</strong></div>
+          <div><span>Diamniadio</span><strong>18,9 km environ · 40 min</strong></div>
+          <div><span>Lac Rose</span><strong>13,8 km environ · 30 min</strong></div>
+          <div><span>Village des Tortues</span><strong>2,8 km environ · 7 min</strong></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="contact">
+  <div class="container">
+
+    <div class="footer__cta">
+      <div>
+        <p class="footer__kicker">Visites sur rendez-vous</p>
+        <h2>Envie de voir la villa de vos propres yeux&nbsp;?</h2>
+        <p>Appelez l'agence : on s'occupe de trouver un créneau qui vous arrange.</p>
+      </div>
+      <a class="btn btn--gold" href="tel:+221338554603">Appeler l'agence</a>
+    </div>
+
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a href="#accueil" class="logo"><span class="logo__mark">V</span><span class="logo__text">Villa Prestige</span></a>
+        <p class="footer__tagline">Une maison, quatre façons de vivre.</p>
+        <address>Villa BC90, Cité Akys<br>Bambilor, Dakar, Sénégal</address>
+        <a class="footer__link" href="#situation">Voir la situation</a>
+      </div>
+
+      <nav class="footer__nav" aria-label="Navigation de pied de page">
+        <h2>Explorer</h2>
+        <a href="#villa">La villa</a>
+        <a href="#niveaux">Les niveaux</a>
+        <a href="#situation">Situation</a>
+        <a href="tel:+221338554603">Demander une visite</a>
+      </nav>
+
+      <div class="agency-contact">
+        <h2>Agence de gestion</h2>
+        <p class="agency-contact__name">Société Immobilière &amp; Services (SIS SUARL)</p>
+        <address>Parcelles Assainies, Unité 8, N° 570,<br>Rond-Point Case-Bi</address>
+        <ul class="phones" aria-label="Téléphones de l'agence">
+          <li><a href="tel:+221338554603">33 855 46 03</a></li>
+          <li><a href="tel:+221775434247">77 543 42 47</a></li>
+          <li><a href="tel:+221777095388">77 709 53 88</a></li>
+          <li><a href="tel:+221775359484">77 535 94 84</a></li>
+        </ul>
+        <p class="legal">NINEA : 006250758 2 R2<br>RCCM : SN DKR 2017 B 4082</p>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; <span id="year">2026</span> Villa BC90. Tous droits réservés.</p>
+      <a class="footer__top" href="#accueil">Retour en haut ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
 </html>
