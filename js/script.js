@@ -60,28 +60,31 @@ sections.forEach(s => io.observe(s));
 // Carrousels photos des niveaux
 const carouselPhotos = {
   rdc: [
-    'fichiers/RDC/IMG-20261206-WA0013.jpg',
     'fichiers/RDC/IMG-20261206-WA0015.jpg',
     'fichiers/RDC/IMG-20261206-WA0016.jpg',
     'fichiers/RDC/IMG-20261206-WA0017.jpg',
-    'fichiers/RDC/IMG-20261206-WA0019.jpg',
-    'fichiers/RDC/IMG-20261206-WA0020.jpg',
-    'fichiers/RDC/IMG-20261206-WA0021.jpg',
     'fichiers/RDC/IMG-20261206-WA0022.jpg',
-    'fichiers/RDC/IMG-20261206-WA0023.jpg',
-    'fichiers/RDC/IMG-20261206-WA0024.jpg'
+    'fichiers/RDC/motion_photo_2430955821971338109.jpg',
+    'fichiers/RDC/motion_photo_4376513630613324498.jpg',
+    'fichiers/RDC/motion_photo_4689536208750561198.jpg',
+    'fichiers/RDC/motion_photo_4819060812520592425.jpg',
+    'fichiers/RDC/motion_photo_6024652570552552325.jpg',
+    'fichiers/RDC/motion_photo_7341128366876518186.jpg',
+    'fichiers/RDC/motion_photo_8580264376582609980.jpg'
   ],
   'niveau-1': [
-    'fichiers/1er%20etage/IMG-20261202-WA0145.jpg',
-    'fichiers/1er%20etage/IMG-20261202-WA0152.jpg',
-    'fichiers/1er%20etage/IMG-20261202-WA0156.jpg',
-    'fichiers/1er%20etage/IMG-20261206-WA0027.jpg',
-    'fichiers/1er%20etage/IMG-20261206-WA0028.jpg',
-    'fichiers/1er%20etage/IMG-20261206-WA0029.jpg',
-    'fichiers/1er%20etage/IMG-20261206-WA0030.jpg',
-    'fichiers/1er%20etage/IMG-20261206-WA0031.jpg',
-    'fichiers/1er%20etage/IMG-20261206-WA0032.jpg',
-    'fichiers/1er%20etage/IMG-20261206-WA0033.jpg'
+    
+    'fichiers/1er%20etage/IMG-20261207-WA0238.jpg',
+    'fichiers/1er%20etage/IMG-20261207-WA0241.jpg',
+    'fichiers/1er%20etage/IMG-20261207-WA0181.jpg',
+    'fichiers/1er%20etage/IMG-20261208-WA0002.jpg',
+    'fichiers/1er%20etage/IMG-20261208-WA0003.jpg',
+    'fichiers/1er%20etage/IMG-20261208-WA0004.jpg',
+    'fichiers/1er%20etage/IMG-20261208-WA0005.jpg',
+    'fichiers/1er%20etage/IMG-20261208-WA0007.jpg',
+    'fichiers/1er%20etage/IMG-20261208-WA0015.jpg',
+    'fichiers/1er%20etage/IMG-20261208-WA0016.jpg',
+    'fichiers/1er%20etage/IMG-20261208-WA0021.jpg'
   ],
   'niveau-2': [
     'fichiers/2e%20etage/IMG-20261206-WA0036.jpg',
@@ -89,26 +92,27 @@ const carouselPhotos = {
     'fichiers/2e%20etage/IMG-20261206-WA0038.jpg',
     'fichiers/2e%20etage/IMG-20261206-WA0039.jpg',
     'fichiers/2e%20etage/IMG-20261206-WA0040.jpg',
-    'fichiers/2e%20etage/IMG-20261206-WA0041.jpg',
     'fichiers/2e%20etage/IMG-20261206-WA0042.jpg',
     'fichiers/2e%20etage/IMG-20261206-WA0043.jpg',
-    'fichiers/2e%20etage/IMG-20261206-WA0044.jpg'
+    'fichiers/2e%20etage/IMG-20261206-WA0044.jpg',
+    'fichiers/2e%20etage/motion_photo_2977200094750819791.jpg',
+    'fichiers/2e%20etage/motion_photo_5542082529664870522.jpg',
+    'fichiers/2e%20etage/motion_photo_660163871373150509.jpg',
+    'fichiers/2e%20etage/motion_photo_9107723018678997006.jpg'
   ],
   'niveau-3': [
-    'fichiers/3e%20etage/IMG-20261206-WA0045.jpg',
-    'fichiers/3e%20etage/IMG-20261206-WA0046.jpg',
-    'fichiers/3e%20etage/IMG-20261206-WA0047.jpg',
-    'fichiers/3e%20etage/IMG-20261206-WA0048.jpg',
-    'fichiers/3e%20etage/IMG-20261206-WA0049.jpg',
-    'fichiers/3e%20etage/IMG-20261206-WA0050.jpg',
-    'fichiers/3e%20etage/IMG-20261206-WA0051.jpg',
-    'fichiers/3e%20etage/IMG-20261206-WA0052.jpg',
-    'fichiers/3e%20etage/IMG-20261206-WA0053.jpg',
-    'fichiers/3e%20etage/IMG-20261206-WA0054.jpg',
-    'fichiers/3e%20etage/IMG-20261206-WA0055.jpg',
-    'fichiers/3e%20etage/IMG-20261206-WA0056.jpg',
-    'fichiers/3e%20etage/IMG-20261206-WA0057.jpg',
-    'fichiers/3e%20etage/IMG-20261206-WA0058.jpg'
+    'fichiers/3e%20etage/IMG-20261207-WA0280.jpg',
+    'fichiers/3e%20etage/IMG-20261207-WA0283.jpg',
+    'fichiers/3e%20etage/IMG-20261207-WA0292.jpg',
+    'fichiers/3e%20etage/IMG-20261207-WA0293.jpg',
+    'fichiers/3e%20etage/IMG-20261207-WA0305.jpg',
+    'fichiers/3e%20etage/IMG-20261207-WA0307.jpg',
+    'fichiers/3e%20etage/IMG-20261207-WA0311.jpg',
+    'fichiers/3e%20etage/IMG-20261208-WA0023.jpg',
+    'fichiers/3e%20etage/IMG-20261208-WA0025.jpg',
+    'fichiers/3e%20etage/IMG-20261208-WA0027.jpg',
+    'fichiers/3e%20etage/IMG-20261208-WA0030.jpg',
+    'fichiers/3e%20etage/IMG-20261208-WA0031.jpg'
   ]
 };
 
