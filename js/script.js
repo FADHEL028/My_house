@@ -60,17 +60,17 @@ sections.forEach(s => io.observe(s));
 // Carrousels photos des niveaux
 const carouselPhotos = {
   rdc: [
-    'fichiers/RDC/IMG-20261206-WA0015.jpg',
-    'fichiers/RDC/IMG-20261206-WA0016.jpg',
-    'fichiers/RDC/IMG-20261206-WA0017.jpg',
-    'fichiers/RDC/IMG-20261206-WA0022.jpg',
     'fichiers/RDC/motion_photo_2430955821971338109.jpg',
     'fichiers/RDC/motion_photo_4376513630613324498.jpg',
     'fichiers/RDC/motion_photo_4689536208750561198.jpg',
     'fichiers/RDC/motion_photo_4819060812520592425.jpg',
     'fichiers/RDC/motion_photo_6024652570552552325.jpg',
     'fichiers/RDC/motion_photo_7341128366876518186.jpg',
-    'fichiers/RDC/motion_photo_8580264376582609980.jpg'
+    'fichiers/RDC/motion_photo_8580264376582609980.jpg',
+    'fichiers/RDC/IMG-20261206-WA0015.jpg',
+    'fichiers/RDC/IMG-20261206-WA0016.jpg',
+    'fichiers/RDC/IMG-20261206-WA0017.jpg',
+    'fichiers/RDC/IMG-20261206-WA0022.jpg',
   ],
   'niveau-1': [
     
@@ -160,6 +160,8 @@ document.querySelectorAll('.video-btn').forEach(btn => {
     if (btn.getAttribute('aria-expanded') === 'true') {
       player.querySelector('video')?.pause();
       player.hidden = true;
+      const poster = btn.closest('.intro__media')?.querySelector('.intro__poster');
+      if (poster) poster.hidden = false;
       btn.setAttribute('aria-expanded', 'false');
       btn.textContent = 'Voir la vidéo';
       return;
@@ -170,7 +172,8 @@ document.querySelectorAll('.video-btn').forEach(btn => {
       video.controls = true;
       video.preload = 'metadata';
       video.playsInline = true;
-      video.setAttribute('aria-label', `Vidéo — ${btn.closest('.level').querySelector('.level__text h2').textContent}`);
+      const levelTitle = btn.closest('.level')?.querySelector('.level__text h2')?.textContent;
+      video.setAttribute('aria-label', `Vidéo — ${levelTitle || 'façade de la villa'}`);
       if (btn.dataset.poster) video.poster = btn.dataset.poster;
 
       const source = document.createElement('source');
@@ -181,6 +184,8 @@ document.querySelectorAll('.video-btn').forEach(btn => {
     }
 
     player.hidden = false;
+    const poster = btn.closest('.intro__media')?.querySelector('.intro__poster');
+    if (poster) poster.hidden = true;
     btn.setAttribute('aria-expanded', 'true');
     btn.textContent = 'Masquer la vidéo';
   });

@@ -49,13 +49,10 @@
 <main>
   <!-- HERO -->
   <section class="hero" id="accueil">
-    <video class="hero__video" autoplay muted loop playsinline aria-hidden="true">
-      <source src="fichiers/fa%C3%A7ade/GIF_facade.mp4" type="video/mp4">
-    </video>
     <div class="container">
       <div class="hero__card">
         <p class="eyebrow">Villa Prestige</p>
-        <a><span style="display: block; margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8;">Bienvenue à la Villa BC90, Cité Akys Bambilor</span></a>
+        <p class="hero__welcome">Bienvenue à la Villa BC90, Cité Akys Bambilor</p>
         <h1>Le luxe<br>à chaque étage.</h1>
         <p>Une villa pensée pour vivre, recevoir et profiter, du rez-de-chaussée au dernier niveau.</p>
         <a href="#niveaux" class="btn btn--dark">Découvrir la villa</a>
@@ -71,11 +68,12 @@
       <h2>Une maison, quatre façons de vivre.</h2>
       <p class="lead">Quatre niveaux, quatre ambiances, une seule adresse.</p>
       <div class="intro">
-        <div class="ph ph--tall">
-          <video class="intro__video" autoplay muted loop playsinline controls aria-label="Vidéo de la façade de la villa">
-            <source src="fichiers/fa%C3%A7ade/GIF_facade.mp4" type="video/mp4">
-            Votre navigateur ne prend pas en charge la lecture vidéo.
-          </video>
+        <div class="intro__media">
+          <div class="ph ph--tall intro__poster">
+            <img src="fichiers/facade/facade.jpg" alt="Façade de la Villa BC90">
+          </div>
+          <div class="video-bar"><span>Découvrez la villa en vidéo</span><button type="button" class="video-btn" data-video="https://github.com/FADHEL028/My_house/releases/download/v1.0/facade.mp4" data-poster="fichiers/facade/facade.jpg" aria-controls="intro-video" aria-expanded="false">Voir la vidéo</button></div>
+          <div class="feature intro__feature" id="intro-video" hidden></div>
         </div>
         <div class="intro__text">
           <p class="eyebrow">Notre promesse</p>
@@ -171,7 +169,7 @@
         <hr style="margin: 2rem 0; border: none; border-top: 1px solid rgb(183,153,92);">
         <p style="margin-top: 1rem; border-left: 3px solid rgb(183,153,92); padding-left: 1rem;">Vous pouvez également profiter d'un studio indépendant, idéal pour accueillir des invités ou pour créer un espace de travail séparé.</p>
         <h4>Studio indépendant</h4>
-        <ul class="ticks"><li>Chambre</li><li>Salon</li><li>Cuisine</li><li>Salle d'eau</li></ul></span></a>
+        <ul class="ticks"><li>Chambre</li><li>Salon</li><li>Cuisine</li><li>Salle d'eau</li></ul>
       </div>
       <div class="level__media">
         <div class="ph ph--wide carousel" data-carousel="niveau-2" aria-label="Photos du deuxième niveau">
@@ -250,7 +248,7 @@
         <h2>Envie de voir la villa de vos propres yeux&nbsp;?</h2>
         <p>Appelez l'agence : on s'occupe de trouver un créneau qui vous arrange.</p>
       </div>
-      <a class="btn btn--gold" href="tel:+221338554603">Appeler l'agence</a>
+      <a class="btn btn--gold" href="tel:+22133">Appeler l'agence</a>
     </div>
 
     <div class="footer__inner">
@@ -266,21 +264,14 @@
         <a href="#villa">La villa</a>
         <a href="#niveaux">Les niveaux</a>
         <a href="#situation">Situation</a>
-        <a href="tel:+221338554603">Demander une visite</a>
+        <a href="tel:+221784833308">Demander une visite</a>
       </nav>
-
-      <div class="agency-contact">
-        <h2>Agence de gestion</h2>
-        <p class="agency-contact__name">Société Immobilière &amp; Services (SIS SUARL)</p>
-        <address>Parcelles Assainies, Unité 8, N° 570,<br>Rond-Point Case-Bi</address>
-        <ul class="phones" aria-label="Téléphones de l'agence">
-          <li><a href="tel:+221338554603">33 855 46 03</a></li>
-          <li><a href="tel:+221775434247">77 543 42 47</a></li>
-          <li><a href="tel:+221777095388">77 709 53 88</a></li>
-          <li><a href="tel:+221775359484">77 535 94 84</a></li>
-        </ul>
-        <p class="legal">NINEA : 006250758 2 R2<br>RCCM : SN DKR 2017 B 4082</p>
+      <div class="contact_gerant">
+        <h2>Contact</h2>
+        <p>Pour toute question ou demande de visite, contactez M. Badji</p>
+        <a class="footer__link" href="tel:+221784833308">+221 78 483 33 08</a>
       </div>
+
     </div>
 
     <div class="footer__bottom">
